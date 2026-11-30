@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap");
+
+:root {
+  --papel: #eef0f5;
+  --tinta: #0d1a44;
+  --suave: #5a6485;
+  --linha: #d3d8e6;
+  --cobalto: #2f45ff;
+  --sinal: #ffd60a;
+
+  --fonte-titulo: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --fonte-texto: "Figtree", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalto);
+  outline-offset: 3px;
+}

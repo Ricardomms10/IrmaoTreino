@@ -1,98 +1,283 @@
-.treino-container {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 20px;
+.treino {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
 
-    h1 {
-        text-align: center;
-        text-transform: uppercase;
-        margin-bottom: 20px;
-        color: brown;
-    }
-
-    .grupo-muscular {
-        background: #f8f8f8;
-        padding: 15px;
-        margin-bottom: 20px;
-        border-radius: 8px;
-
-        h2 {
-            margin-bottom: 10px;
-            color: #e53935;
-        }
-
-        ul {
-            list-style: none;
-            padding: 0;
-
-            .exercicio-item {
-                padding: 10px;
-                margin-bottom: 8px;
-                background: #fff;
-                border-radius: 5px;
-                cursor: pointer;
-                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-                transition: background 0.2s;
-
-                &:hover {
-                    background: #f0f0f0;
-                }
-            }
-        }
-    }
+  &__titulo {
+    margin: 1.5rem 0 1.25rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 800;
+    font-size: clamp(3.5rem, 20vw, 5.5rem);
+    line-height: 0.85;
+    text-transform: uppercase;
+  }
 }
 
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
+// Barra fixa: voltar + progresso sempre visíveis durante o treino
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 -1.25rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) 1.25rem 0;
+  background: rgba(238, 240, 245, 0.92);
+  backdrop-filter: blur(10px);
+
+  &__linha {
     display: flex;
     align-items: center;
-    justify-content: center;
-}
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
 
-.modal-content {
+  &__voltar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     background: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    max-width: 90%;
-    text-align: center;
+    color: var(--tinta);
 
-    img {
-        max-width: 100%;
-        border-radius: 8px;
-        margin-bottom: 10px;
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
+  }
 
-    button {
-        margin-top: 10px;
-        padding: 10px 20px;
-        border: none;
-        background: #e53935;
-        color: white;
-        border-radius: 5px;
-        cursor: pointer;
+  &__texto {
+    font-weight: 600;
+    color: var(--suave);
+  }
 
-        &:hover {
-            background: #c62828;
-        }
-    }
+  &__trilho {
+    height: 4px;
+    margin: 0 -1.25rem;
+    background: var(--linha);
+  }
+
+  &__preenchimento {
+    height: 100%;
+    background: var(--cobalto);
+    transition: width 0.35s ease;
+  }
 }
 
-.voltar-btn {
-    background: #e53935;
-    color: #fff;
-    border: none;
-    padding: 10px 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 1rem;
+.concluido {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  background: var(--sinal);
+  font-weight: 700;
+}
 
-    &:hover {
-        background: #c62828;
+.grupo {
+  margin-top: 2rem;
+
+  &__titulo {
+    margin: 0 0 0.25rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--cobalto);
+  }
+
+  &__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.exercicio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--linha);
+
+  &__check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  &__nome {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 56px;
+    padding: 0;
+    background: none;
+    border: 0;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: var(--suave);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
+  }
+}
+
+.exercicio--feito .exercicio__nome span {
+  color: var(--suave);
+  text-decoration: line-through;
+}
+
+.caixa {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--suave);
+  border-radius: 9px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &__check {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0.25s ease 0.05s;
+  }
+}
+
+.exercicio__check[aria-pressed="true"] {
+  .caixa {
+    background: var(--cobalto);
+    border-color: var(--cobalto);
+  }
+
+  .caixa__check {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(13, 26, 68, 0.55);
+  animation: esmaecer 0.2s ease;
+
+  &__painel {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    padding: 0.75rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+    background: #fff;
+    border-radius: 28px 28px 0 0;
+    animation: subir 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    &::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 4px;
+      margin: 0 auto 1rem;
+      border-radius: 2px;
+      background: var(--linha);
+    }
+  }
+
+  &__img {
+    width: 100%;
+    max-height: 45dvh;
+    margin-bottom: 1rem;
+    object-fit: contain;
+    border-radius: 16px;
+    background: var(--papel);
+  }
+
+  &__titulo {
+    margin: 0 0 1.25rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 800;
+    font-size: 2.25rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+}
+
+.botao {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.8rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &--principal {
+    background: var(--cobalto);
+    color: #fff;
+
+    &[aria-pressed="true"] {
+      background: #fff;
+      color: var(--cobalto);
+      border-color: var(--cobalto);
+    }
+  }
+
+  &--texto {
+    margin-top: 0.5rem;
+    background: none;
+    color: var(--suave);
+  }
+}
+
+@keyframes esmaecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes subir {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet__painel {
+    animation: none;
+  }
+
+  .barra__preenchimento,
+  .caixa,
+  .caixa__check {
+    transition: none;
+  }
 }
